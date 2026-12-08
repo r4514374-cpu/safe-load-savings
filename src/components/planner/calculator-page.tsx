@@ -324,6 +324,7 @@ export function CalculatorPage() {
         onConfirm={confirmDelete}
       />
     </div>
+    </>
   );
 }
 
@@ -504,6 +505,5 @@ function CategoryRow({
       {!category.builtIn && <Button variant="ghost" size="icon" aria-label={t("deleteNamed", { name: category.name })} title={t("deleteNamed", { name: category.name })} disabled={used} onClick={onDelete}><Trash2 aria-hidden="true" /></Button>}
       {used && !category.builtIn && <Note className="sm:col-span-3">{t("catInUse")}</Note>}
     </div>
-    </>
   );
 }

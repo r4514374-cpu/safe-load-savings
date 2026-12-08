@@ -6,6 +6,10 @@ import { hi } from "./hi";
 import { kn } from "./kn";
 import { ta } from "./ta";
 import { te } from "./te";
+import { mr } from "./mr";
+import { or } from "./or";
+import { ml } from "./ml";
+import { gu } from "./gu";
 
 export type { MsgKey } from "./en";
 
@@ -15,11 +19,15 @@ export const LANGUAGES = [
   { code: "te", locale: "te-IN", label: "తెలుగు" },
   { code: "ta", locale: "ta-IN", label: "தமிழ்" },
   { code: "kn", locale: "kn-IN", label: "ಕನ್ನಡ" },
+  { code: "mr", locale: "mr-IN", label: "मराठी" },
+  { code: "or", locale: "or-IN", label: "ଓଡ଼ିଆ" },
+  { code: "ml", locale: "ml-IN", label: "മലയാളം" },
+  { code: "gu", locale: "gu-IN", label: "ગુજરાતી" },
 ] as const;
 
 export type Lang = (typeof LANGUAGES)[number]["code"];
 
-const DICTS: Record<Lang, Dict> = { en, hi, te, ta, kn };
+const DICTS: Record<Lang, Dict> = { en, hi, te, ta, kn, mr, or, ml, gu };
 const LANG_KEY = "power-planner:language";
 
 const isLang = (v: unknown): v is Lang => LANGUAGES.some((l) => l.code === v);
