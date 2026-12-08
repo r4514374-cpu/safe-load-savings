@@ -43,7 +43,7 @@ export const kn: Dict = {
   tariffDemoNote:
     "ಪ್ರತಿ ಯೂನಿಟ್‌ಗೆ {rate} ಎಂಬುದು ಡೆಮೊಗಾಗಿ ಉದಾಹರಣೆ ಮಾತ್ರ, ಯಾವುದೇ ರಾಜ್ಯದ ಅಧಿಕೃತ ದರ ಅಲ್ಲ.",
   billingPeriod: "ಬಿಲ್ಲಿಂಗ್ ಅವಧಿ",
-  billingDays: "{days} ದಿನಗಳು (ಊಹೆ)",
+  billingDays: "ಬಿಲ್ಲಿಂಗ್ ಅವಧಿ (ದಿನಗಳು)",
   statDaily: "ಒಟ್ಟು ದೈನಂದಿನ ಬಳಕೆ",
   statMonthly: "ಅಂದಾಜು ಮಾಸಿಕ ಬಳಕೆ",
   statCost: "ಅಂದಾಜು ಮಾಸಿಕ ಎನರ್ಜಿ ಶುಲ್ಕ",
@@ -197,7 +197,7 @@ export const kn: Dict = {
   plannedValue: "ಯೋಜನೆ: {h}",
   hoursPerDay: "{h} ಗಂಟೆ/ದಿನ",
   rowSaves: "ತಿಂಗಳಿಗೆ {kwh} ಉಳಿತಾಯ",
-  resetPlan: "ಯೋಜನೆ ಮರುಹೊಂದಿಸಿ",
+  resetPlan: "ಸ್ಲೈಡರ್‌ಗಳನ್ನು ಮರುಹೊಂದಿಸಿ",
   planReset: "ಯೋಜಿತ ಗಂಟೆಗಳನ್ನು ಮೂಲ ಮೌಲ್ಯಗಳಿಗೆ ಮರಳಿಸಲಾಗಿದೆ.",
   origConsumption: "ಮೂಲ ಮಾಸಿಕ ಬಳಕೆ",
   planConsumption: "ಯೋಜಿತ ಮಾಸಿಕ ಬಳಕೆ",

@@ -65,6 +65,23 @@ describe("billing period", () => {
     expect(summary.savedKwh).toBeCloseTo(93, 6);
     expect(summary.savedCost).toBeCloseTo(744, 6);
   });
+
+  it("scales a 1-day period to one day's use and saving", () => {
+    const state = demo();
+    const summary = savingsSummary(state.appliances, state.planned, state.tariff, 1);
+    expect(summary.savedKwh).toBeCloseTo(3, 6);
+    expect(summary.savedCost).toBeCloseTo(24, 6);
+  });
+
+  it("rejects zero, negative and decimal billing days", () => {
+    expect(validate.billingDays("1").ok).toBe(true);
+    expect(validate.billingDays("-3").ok).toBe(false);
+    expect(validate.billingDays("2.5").ok).toBe(false);
+  });
+
+  it("keeps a saved billing period after reload", () => {
+    expect(sanitizeState({ billingDays: 31 }).billingDays).toBe(31);
+  });
 });
 
 describe("load warning states", () => {

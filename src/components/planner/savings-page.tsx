@@ -8,14 +8,14 @@ import { useI18n } from "@/i18n";
 import { BarChart } from "@/components/planner/bar-chart";
 import { PageHeader, Panel, StatCard } from "@/components/planner/bits";
 import { TariffField } from "@/components/planner/tariff-field";
-import { plannedHoursFor, savingsSummary } from "@/lib/energy";
+import { NumberField } from "@/components/planner/number-field";
+import { plannedHoursFor, savingsSummary, validate } from "@/lib/energy";
 
 export function SavingsPage() {
   const { state, actions } = useHousehold();
   const { t, fmt } = useI18n();
   const { applianceName } = useLabels();
-  const summary = savingsSummary(state.appliances, state.planned, state.tariff);
-  const hasPlan = Object.keys(state.planned).length > 0;
+  const summary = savingsSummary(state.appliances, state.planned, state.tariff, state.billingDays);
 
   function resetPlan() {
     actions.resetPlanned();
@@ -35,36 +35,50 @@ export function SavingsPage() {
         </Panel>
       ) : (
         <>
-          <Panel title={t("savSliders")} action={hasPlan ? <Button variant="outline" onClick={resetPlan}><RotateCcw aria-hidden="true" />{t("resetPlan")}</Button> : null}>
+          <Panel title={t("savSliders")} action={<Button variant="outline" onClick={resetPlan}><RotateCcw aria-hidden="true" />{t("resetPlan")}</Button>}>
             <ul className="divide-y divide-border border-y border-border">
               {state.appliances.map((appliance) => {
                 const name = applianceName(appliance);
                 const original = appliance.hours;
                 const planned = plannedHoursFor(appliance, state.planned);
-                const saved = Math.max(0, (appliance.quantity * appliance.watts * (original - planned) * 30) / 1000);
+                const saved = Math.max(0, (appliance.quantity * appliance.watts * (original - planned) * state.billingDays) / 1000);
                 return (
                   <li key={appliance.id} className="grid gap-3 py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <label htmlFor={`planned-${appliance.id}`} className="min-w-0 font-medium">{name}</label>
                       <span className="text-sm font-semibold tabular-nums text-brand-strong">{t("rowSaves", { kwh: fmt.kwh(saved) })}</span>
                     </div>
-                    <div className="grid grid-cols-2 gap-3 text-xs text-muted-foreground">
+                    <div className="grid grid-cols-2 gap-3 text-xs text-muted-foreground sm:grid-cols-4">
+                      <span>{t("colQty")}: <span className="font-medium text-foreground tabular-nums">{fmt.number(appliance.quantity)}</span></span>
+                      <span>{t("colPower")}: <span className="font-medium text-foreground tabular-nums">{fmt.number(appliance.watts)}</span></span>
                       <span>{t("originalHours", { h: t("hoursPerDay", { h: fmt.number(original) }) })}</span>
-                      <span className="text-right">{t("plannedValue", { h: t("hoursPerDay", { h: fmt.number(planned) }) })}</span>
+                      <span className="sm:text-right">{t("plannedValue", { h: t("hoursPerDay", { h: fmt.number(planned) }) })}</span>
                     </div>
-                    <input
+                    <div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-3">
+                      <input
                       id={`planned-${appliance.id}`}
                       type="range"
                       min={0}
                       max={original}
-                      step="0.25"
+                      step="0.05"
                       value={planned}
                       disabled={original === 0}
                       aria-label={t("plannedFor", { name })}
                       aria-valuetext={t("hoursPerDay", { h: fmt.number(planned) })}
                       onChange={(event) => actions.setPlanned(appliance.id, Number(event.target.value))}
-                      className="h-6 w-full cursor-pointer accent-primary disabled:cursor-not-allowed"
+                      className="mt-6 h-6 w-full touch-pan-y cursor-pointer accent-primary disabled:cursor-not-allowed"
                     />
+                      <NumberField
+                        id={`planned-num-${appliance.id}`}
+                        label={t("planned")}
+                        value={planned}
+                        validate={(text) => validate.plannedHours(text, original)}
+                        errorVars={{ max: fmt.number(original) }}
+                        onCommit={(hours) => {
+                          if (hours !== null) actions.setPlanned(appliance.id, hours);
+                        }}
+                      />
+                    </div>
                   </li>
                 );
               })}
@@ -75,10 +89,20 @@ export function SavingsPage() {
             <TariffField idPrefix="savings" />
           </Panel>
 
-          <section aria-label={t("unitsSaved")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          <section aria-label={t("unitsSaved")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
             <StatCard label={t("origConsumption")} value={fmt.kwh(summary.baselineKwh)} />
             <StatCard label={t("planConsumption")} value={fmt.kwh(summary.plannedKwh)} />
             <StatCard label={t("unitsSaved")} value={fmt.kwh(summary.savedKwh)} tone="brand" />
+            <StatCard
+              label={t("origCost")}
+              value={summary.baselineCost === null ? "—" : fmt.currency(summary.baselineCost)}
+              hint={summary.baselineCost === null ? t("enterTariff") : undefined}
+            />
+            <StatCard
+              label={t("planCost")}
+              value={summary.plannedCost === null ? "—" : fmt.currency(summary.plannedCost)}
+              hint={summary.plannedCost === null ? t("enterTariff") : undefined}
+            />
             <StatCard
               label={t("moneySaved")}
               value={summary.savedCost === null ? "—" : fmt.currency(summary.savedCost)}

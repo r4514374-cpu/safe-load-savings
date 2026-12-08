@@ -71,7 +71,7 @@ export function CalculatorPage() {
   }, [rows, categoryName, locale]);
 
   const totalDaily = totalDailyKwh(state.appliances);
-  const totalMonthly = totalMonthlyKwh(state.appliances);
+  const totalMonthly = totalMonthlyKwh(state.appliances, state.billingDays);
   const estimatedCost = state.tariff === null ? null : totalMonthly * state.tariff;
   const catalogue = useMemo(
     () => PRESETS.filter((preset) => applianceName({ presetId: preset.id, customName: null }).toLocaleLowerCase(locale).includes(search.trim().toLocaleLowerCase(locale))),
@@ -79,7 +79,7 @@ export function CalculatorPage() {
   );
 
   const chartItems: BarItem[] = [...state.appliances]
-    .map((appliance) => ({ appliance, amount: monthlyKwh(appliance) }))
+    .map((appliance) => ({ appliance, amount: monthlyKwh(appliance, state.billingDays) }))
     .sort((a, b) => b.amount - a.amount)
     .map(({ appliance, amount }) => ({
       key: appliance.id,
@@ -88,7 +88,7 @@ export function CalculatorPage() {
       display: fmt.kwh(amount),
       note: t("shareOfTotal", { pct: totalMonthly > 0 ? fmt.number((amount / totalMonthly) * 100) : "0" }),
     }));
-  const highest = [...state.appliances].sort((a, b) => monthlyKwh(b) - monthlyKwh(a))[0];
+  const highest = [...state.appliances].sort((a, b) => monthlyKwh(b, state.billingDays) - monthlyKwh(a, state.billingDays))[0];
 
   function addPreset(preset: Preset) {
     actions.addAppliance({
@@ -213,7 +213,7 @@ export function CalculatorPage() {
                             <DataPoint label={t("colVoltage")} value={fmt.volts(appliance.volts)} />
                             <DataPoint label={t("colHours")} value={t("hoursPerDay", { h: fmt.number(appliance.hours) })} />
                           </dl>
-                          <p className="text-sm font-medium text-brand-strong">{t("colMonthly")}: {fmt.kwh(monthlyKwh(appliance))}</p>
+                          <p className="text-sm font-medium text-brand-strong">{t("colMonthly")}: {fmt.kwh(monthlyKwh(appliance, state.billingDays))}</p>
                         </article>
                       );
                     })}
@@ -246,7 +246,7 @@ export function CalculatorPage() {
                           <td className="px-2 py-3 tabular-nums">{fmt.watts(appliance.watts)}</td>
                           <td className="px-2 py-3 tabular-nums">{fmt.volts(appliance.volts)}</td>
                           <td className="px-2 py-3 tabular-nums">{fmt.number(appliance.hours)}</td>
-                          <td className="px-2 py-3 font-medium tabular-nums">{fmt.kwh(monthlyKwh(appliance))}</td>
+                          <td className="px-2 py-3 font-medium tabular-nums">{fmt.kwh(monthlyKwh(appliance, state.billingDays))}</td>
                           <td className="py-2 pl-2"><div className="flex justify-end gap-1">
                             <Button variant="ghost" size="icon" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
                             <Button variant="ghost" size="icon" aria-label={t("deleteNamed", { name })} title={t("deleteNamed", { name })} onClick={() => setDeleting(appliance)}><Trash2 aria-hidden="true" /></Button>
@@ -268,8 +268,8 @@ export function CalculatorPage() {
             items={chartItems}
             summary={highest ? t("breakdownSummary", {
               name: applianceName(highest),
-              kwh: fmt.kwh(monthlyKwh(highest)),
-              pct: fmt.number(totalMonthly > 0 ? (monthlyKwh(highest) / totalMonthly) * 100 : 0),
+              kwh: fmt.kwh(monthlyKwh(highest, state.billingDays)),
+              pct: fmt.number(totalMonthly > 0 ? (monthlyKwh(highest, state.billingDays) / totalMonthly) * 100 : 0),
             }) : ""}
           />
         </Panel>
