@@ -9,6 +9,7 @@ import { useHousehold } from "@/hooks/use-household";
 import { LANGUAGES, useI18n, type Lang } from "@/i18n";
 
 import { ConfirmDialog } from "./modal";
+import { ATTRIBUTION } from "./print-report";
 
 const NAV = [
   { to: "/", key: "navCalculator", icon: Calculator },
@@ -36,12 +37,12 @@ export function AppShell({ children }: { children: ReactNode }) {
     <div className="flex min-h-screen flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
+        className="print:hidden sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-md focus:bg-card focus:px-4 focus:py-2 focus:text-sm focus:font-medium"
       >
         {t("skip")}
       </a>
 
-      <header className="bg-navy text-navy-foreground">
+      <header className="print:hidden bg-navy text-navy-foreground">
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-3">
             <Link to="/" className="flex min-w-0 items-center gap-3 rounded-md">
@@ -122,7 +123,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         </div>
       )}
 
-      <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
+      <main id="main" className="print:max-w-none print:p-0 mx-auto w-full max-w-6xl flex-1 px-4 py-6 sm:px-6 sm:py-8">
         {ready ? (
           children
         ) : (
@@ -132,9 +133,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         )}
       </main>
 
-      <footer className="border-t border-border bg-card">
+      <footer className="print:hidden border-t border-border bg-card">
         <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <p className="text-xs text-muted-foreground sm:text-sm">{t("footerNote")}</p>
+          <div className="min-w-0 space-y-1">
+            <p className="text-xs text-muted-foreground sm:text-sm">{t("footerNote")}</p>
+            <p className="text-xs font-medium text-foreground sm:text-sm">{ATTRIBUTION}</p>
+          </div>
           <Button
             variant="outline"
             className="h-11 shrink-0 border-destructive/40 text-destructive hover:bg-warning-soft hover:text-destructive sm:h-9"

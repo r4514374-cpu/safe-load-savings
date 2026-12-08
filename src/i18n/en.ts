@@ -213,6 +213,23 @@ export const en = {
   planned: "Planned",
   energyLabel: "Energy (kWh)",
   costLabel: "Energy charge (₹)",
+  printButton: "Print / Save as PDF – Bill Estimate",
+  printTitle: "Electricity Consumption and Cost Estimate",
+  printDate: "Report date: {date}",
+  printInventory: "Household appliance inventory",
+  printAssumptions: "Billing assumptions",
+  printSummary: "Summary",
+  printTariffLabel: "Electricity tariff",
+  printTariffValue: "{rate} per unit (₹/unit)",
+  printNotEntered: "Not entered",
+  printPeriodValue: "{days} days",
+  printCategory: "Category",
+  printDailyKwh: "Daily energy (kWh)",
+  printPeriodKwh: "Billing-period energy (kWh)",
+  printPeriodTotal: "Total billing-period consumption",
+  printEmpty: "No appliances have been added yet.",
+  printDisclaimer:
+    "This is an educational electricity cost estimate based on the appliance details, usage hours, tariff and billing period entered by the user. Actual electricity bills may include fixed charges, slab rates, electricity duty, taxes, subsidies and other adjustments.",
 };
 
 export type Dict = Record<keyof typeof en, string>;

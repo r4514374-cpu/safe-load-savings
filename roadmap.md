@@ -14,3 +14,4 @@
 - [x] Then add editable billing days, using 30 days by default and applying the chosen period throughout monthly estimates.
 - [ ] Add the “Developed with Lovable by Kalari Lavanya” attribution watermark.
 - [ ] Re-test the updated flows and report any remaining blockers.- [ ] Expand to nine languages (add Marathi, Odia, Malayalam, Gujarati) and set footer to "Developed with Lovable by Kalari Lavanya".
+- [ ] Add printable electricity bill (see uploaded note).

@@ -1,4 +1,4 @@
-import { Pencil, Plus, Search, SlidersHorizontal, Trash2 } from "lucide-react";
+import { Pencil, Plus, Printer, Search, SlidersHorizontal, Trash2 } from "lucide-react";
 import { useMemo, useRef, useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
@@ -18,6 +18,7 @@ import {
 import { Modal, ConfirmDialog } from "@/components/planner/modal";
 import { NumberField } from "@/components/planner/number-field";
 import { TariffField } from "@/components/planner/tariff-field";
+import { PrintReport } from "@/components/planner/print-report";
 import { PRESETS, type Preset } from "@/lib/catalogue";
 import {
   monthlyKwh,
@@ -125,8 +126,16 @@ export function CalculatorPage() {
   }
 
   return (
-    <div className="space-y-6">
+    <>
+    <PrintReport />
+    <div className="space-y-6 print:hidden">
       <PageHeader title={t("navCalculator")} intro={t("calcIntro")} />
+      <div className="flex justify-end">
+        <Button variant="outline" onClick={() => window.print()}>
+          <Printer aria-hidden="true" />
+          {t("printButton")}
+        </Button>
+      </div>
 
       <section aria-label={t("statMonthly")} className="grid gap-3 sm:grid-cols-3">
         <StatCard label={t("statDaily")} value={fmt.kwh(totalDaily)} />
@@ -495,5 +504,6 @@ function CategoryRow({
       {!category.builtIn && <Button variant="ghost" size="icon" aria-label={t("deleteNamed", { name: category.name })} title={t("deleteNamed", { name: category.name })} disabled={used} onClick={onDelete}><Trash2 aria-hidden="true" /></Button>}
       {used && !category.builtIn && <Note className="sm:col-span-3">{t("catInUse")}</Note>}
     </div>
+    </>
   );
 }

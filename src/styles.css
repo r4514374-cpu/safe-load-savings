@@ -192,3 +192,18 @@
     outline-offset: 2px;
   }
 }
+
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  .print-report thead {
+    display: table-header-group;
+  }
+}
