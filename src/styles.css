@@ -70,42 +70,65 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --color-navy: var(--navy);
+  --color-navy-foreground: var(--navy-foreground);
+  --color-navy-muted: var(--navy-muted);
+  --color-brand-soft: var(--brand-soft);
+  --color-brand-strong: var(--brand-strong);
+  --color-caution: var(--caution);
+  --color-caution-soft: var(--caution-soft);
+  --color-caution-foreground: var(--caution-foreground);
+  --color-warning-soft: var(--warning-soft);
+  --font-sans:
+    "IBM Plex Sans", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Tamil",
+    "Noto Sans Kannada", "Nirmala UI", "Kohinoor Devanagari", "Kohinoor Telugu", "Tamil Sangam MN",
+    "Kannada Sangam MN", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 :root {
   --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
+  /* Navy #17324D, emerald #167C4A, background #F4F7F5, caution #D99A2B, warning #B42318 */
+  --navy: oklch(0.31 0.058 250);
+  --navy-foreground: oklch(0.99 0.003 160);
+  --navy-muted: oklch(0.86 0.025 240);
+  --brand-soft: oklch(0.955 0.03 158);
+  --brand-strong: oklch(0.4 0.1 155);
+  --caution: oklch(0.74 0.14 78);
+  --caution-soft: oklch(0.965 0.04 88);
+  --caution-foreground: oklch(0.38 0.08 65);
+  --warning-soft: oklch(0.965 0.02 25);
+  --background: oklch(0.975 0.004 160);
+  --foreground: oklch(0.26 0.045 250);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --card-foreground: oklch(0.26 0.045 250);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
+  --popover-foreground: oklch(0.26 0.045 250);
+  --primary: oklch(0.51 0.125 155);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0.008 200);
+  --secondary-foreground: oklch(0.31 0.058 250);
+  --muted: oklch(0.955 0.006 200);
+  --muted-foreground: oklch(0.47 0.04 257);
+  --accent: oklch(0.955 0.03 158);
+  --accent-foreground: oklch(0.31 0.058 250);
+  --destructive: oklch(0.5 0.18 28);
+  --destructive-foreground: oklch(1 0 0);
   --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
+  --input: oklch(0.82 0.02 255);
+  --ring: oklch(0.51 0.125 155);
+  --chart-1: oklch(0.51 0.125 155);
+  --chart-2: oklch(0.31 0.058 250);
+  --chart-3: oklch(0.74 0.14 78);
+  --chart-4: oklch(0.5 0.18 28);
+  --chart-5: oklch(0.47 0.04 257);
   --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
+  --sidebar-foreground: oklch(0.26 0.045 250);
+  --sidebar-primary: oklch(0.31 0.058 250);
   --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
   --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
+  --sidebar-accent-foreground: oklch(0.31 0.058 250);
   --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar-ring: oklch(0.51 0.125 155);
 }
 
 .dark {
@@ -152,5 +175,20 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    overflow-wrap: anywhere;
+  }
+
+  /* Indic scripts need more line height than Latin text. */
+  :lang(hi),
+  :lang(te),
+  :lang(ta),
+  :lang(kn) {
+    line-height: 1.65;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ring);
+    outline-offset: 2px;
   }
 }

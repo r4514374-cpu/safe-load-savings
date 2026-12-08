@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+
+- Keep household values and language preferences in browser `localStorage`; the imported planner has no shared database or user accounts, so adding a backend would change its data model without a source requirement.

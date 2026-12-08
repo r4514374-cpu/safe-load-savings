@@ -1,0 +1,20 @@
+{
+  "source": "code-archive",
+  "project": "Emerald Energy Planner",
+  "capabilities": [
+    {"capability":"application code","source":"Uploaded ZIP; published source inspected at emerald-energy-planner.lovable.app","outcome":"Migrated the planner and completed the calculator, load checker, and savings planner using the archived calculations, five languages, and local-saving behavior.","status":"verified","next_action":"None."},
+    {"capability":"schema","source":"No database schema or database provider found; household values are stored in browser localStorage.","outcome":"No server database to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"application records","source":"Browser-local household state; no record export was attached.","outcome":"The archive contains no household records. New entries save in the browser; existing source-site browser values were not included and are not carried over.","status":"pending","next_action":"Tell the user existing browser-only values were not included in the archive."},
+    {"capability":"authentication identities","source":"No authentication provider or user records detected.","outcome":"No user accounts to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"authorization","source":"No roles, memberships, or access-control logic detected.","outcome":"No authorization model to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"uploaded file bytes","source":"No user-uploaded file storage detected.","outcome":"No uploaded files to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"external providers","source":"No external application service integrations detected.","outcome":"No providers to reconnect.","status":"not_applicable","next_action":"None."},
+    {"capability":"public endpoints","source":"No application API endpoints detected.","outcome":"No public endpoints to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"callbacks","source":"No OAuth or other provider callbacks detected.","outcome":"No callbacks to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"webhooks","source":"No webhook handlers detected.","outcome":"No webhooks to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"schedules","source":"No scheduled jobs detected.","outcome":"No schedules to migrate.","status":"not_applicable","next_action":"None."},
+    {"capability":"secrets","source":"No application environment variables or secrets detected.","outcome":"No credentials required for this app.","status":"not_applicable","next_action":"None."},
+    {"capability":"cutover","source":"The archived project references emerald-energy-planner.lovable.app; current project is a separate preview.","outcome":"The source publication remains unchanged; no production cutover or publishing was requested.","status":"pending","next_action":"Publish the migrated project and update the public destination when ready."},
+    {"capability":"verification","source":"Source code and published source inspected; target project preview available.","outcome":"17 tests passed. Preview checks verified demo calculations, load threshold output, savings, browser persistence, appliance create/update/delete, categories, Hindi switching, page metadata, and mobile width without overflow.","status":"verified","next_action":"None."}
+  ]
+}
