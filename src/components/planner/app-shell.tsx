@@ -103,7 +103,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </header>
 
       {ready && state.isDemo && (
-        <div className="border-b border-caution bg-caution-soft">
+        <div className="print:hidden border-b border-caution bg-caution-soft">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
             <p className="text-sm text-caution-foreground">
               <span className="mr-2 inline-block rounded-full bg-caution px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-navy">
