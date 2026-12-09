@@ -52,7 +52,7 @@ export function LoadPage() {
                   <li key={appliance.id} className="grid gap-3 py-4 sm:grid-cols-[minmax(0,1fr)_minmax(10rem,15rem)_auto] sm:items-center">
                     <div className="min-w-0">
                       <p className="break-words font-medium">{name}</p>
-                      <p className="text-xs text-muted-foreground">{t("installed", { n: fmt.number(appliance.quantity) })} · {t("colPower")}: {fmt.watts(appliance.watts)}</p>
+                      <p className="text-xs text-muted-foreground">{t("installed", { n: fmt.number(appliance.quantity) })} · {t("colPower")}: {fmt.number(appliance.watts)}</p>
                     </div>
                     <label className="min-w-0">
                       <span className="mb-1 block text-xs font-medium text-muted-foreground">{t("simUnitsFor", { name })}</span>

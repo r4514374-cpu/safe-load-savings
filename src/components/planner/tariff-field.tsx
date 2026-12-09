@@ -20,7 +20,7 @@ export function TariffField({ idPrefix }: { idPrefix: string }) {
           validate={validate.tariff}
           onCommit={actions.setTariff}
           allowEmpty
-          hint={t("tariffHelp")}
+          hint={`${t("tariffHelp")} ${t("unitNote")}`}
         />
         <NumberField
           id={`${idPrefix}-billing-days`}
@@ -30,7 +30,6 @@ export function TariffField({ idPrefix }: { idPrefix: string }) {
           onCommit={(days) => {
             if (days !== null) actions.setBillingDays(days);
           }}
-          hint={t("unitNote")}
         />
       </div>
       {state.isDemo && state.tariff === DEMO_TARIFF && (

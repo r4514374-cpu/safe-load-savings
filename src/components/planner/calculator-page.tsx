@@ -87,7 +87,7 @@ export function CalculatorPage() {
       label: applianceName(appliance),
       value: amount,
       display: fmt.kwh(amount),
-      note: t("shareOfTotal", { pct: totalMonthly > 0 ? fmt.number((amount / totalMonthly) * 100) : "0" }),
+      note: t("shareOfTotal", { pct: totalMonthly > 0 ? fmt.share((amount / totalMonthly) * 100) : fmt.share(0) }),
     }));
   const highest = [...state.appliances].sort((a, b) => monthlyKwh(b, state.billingDays) - monthlyKwh(a, state.billingDays))[0];
 
@@ -147,7 +147,7 @@ export function CalculatorPage() {
         />
       </section>
 
-      <Panel title={t("tariff")}>
+      <Panel title={t("tariffPanel")}>
         <TariffField idPrefix="calculator" />
         <Note className="mt-3">{t("costDisclaimer")}</Note>
       </Panel>
@@ -278,7 +278,7 @@ export function CalculatorPage() {
             summary={highest ? t("breakdownSummary", {
               name: applianceName(highest),
               kwh: fmt.kwh(monthlyKwh(highest, state.billingDays)),
-              pct: fmt.number(totalMonthly > 0 ? (monthlyKwh(highest, state.billingDays) / totalMonthly) * 100 : 0),
+              pct: fmt.share(totalMonthly > 0 ? (monthlyKwh(highest, state.billingDays) / totalMonthly) * 100 : 0),
             }) : ""}
           />
         </Panel>

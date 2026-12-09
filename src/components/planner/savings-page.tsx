@@ -85,7 +85,7 @@ export function SavingsPage() {
             </ul>
           </Panel>
 
-          <Panel title={t("tariff")}>
+          <Panel title={t("tariffPanel")}>
             <TariffField idPrefix="savings" />
           </Panel>
 

@@ -35,6 +35,7 @@ export const en = {
   calcIntro:
     "Add the appliances in your home to estimate monthly electricity use and the energy charge.",
   unitNote: "1 unit of electricity = 1 kWh.",
+  tariffPanel: "Tariff and billing period",
   tariff: "Electricity tariff (₹/unit)",
   tariffHelp:
     "Enter the rate per unit from your own bill. Tariffs differ by state, supplier and slab.",

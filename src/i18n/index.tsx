@@ -40,6 +40,7 @@ function makeFormatters(locale: string) {
   const fixed2 = new Intl.NumberFormat(nu, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const plain = new Intl.NumberFormat(nu, { maximumFractionDigits: 2 });
   const whole = new Intl.NumberFormat(nu, { maximumFractionDigits: 0 });
+  const one = new Intl.NumberFormat(nu, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
   const money = new Intl.NumberFormat(nu, {
     style: "currency",
     currency: "INR",
@@ -49,6 +50,7 @@ function makeFormatters(locale: string) {
   return {
     number: (n: number) => plain.format(n),
     percent: (ratio: number) => whole.format(ratio * 100),
+    share: (pct: number) => one.format(pct),
     kwh: (n: number) => `${fixed2.format(n)} kWh`,
     watts: (n: number) => `${plain.format(n)} W`,
     kw: (n: number) => `${fixed2.format(n / 1000)} kW`,
