@@ -2,6 +2,7 @@ import { cn } from "@/lib/utils";
 
 const BAR_TONES = {
   brand: "bg-primary",
+  savings: "bg-brand-strong",
   navy: "bg-navy",
   muted: "bg-muted-foreground/50",
 } as const;
@@ -34,9 +35,9 @@ export function BarChart({ items, summary }: { items: BarItem[]; summary: string
                 {item.note && <span className="text-muted-foreground"> · {item.note}</span>}
               </span>
             </div>
-            <div aria-hidden="true" className="mt-1.5 h-3 overflow-hidden rounded-full bg-secondary">
+            <div aria-hidden="true" className="mt-1.5 h-2.5 overflow-hidden rounded-sm bg-secondary">
               <div
-                className={cn("h-full rounded-full", BAR_TONES[item.tone ?? "brand"])}
+                className={cn("h-full rounded-sm", BAR_TONES[item.tone ?? "brand"])}
                 style={{ width: `${max > 0 ? (item.value / max) * 100 : 0}%` }}
               />
             </div>

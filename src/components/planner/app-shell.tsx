@@ -11,6 +11,8 @@ import { LANGUAGES, useI18n, type Lang } from "@/i18n";
 import { ConfirmDialog } from "./modal";
 import { ATTRIBUTION } from "./print-report";
 
+const TAGLINE = "Local-first Indian household electricity planning tool";
+
 const NAV = [
   { to: "/", key: "navCalculator", icon: Calculator },
   { to: "/load", key: "navLoad", icon: Gauge },
@@ -46,8 +48,8 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
           <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3 py-3">
             <Link to="/" className="flex min-w-0 items-center gap-3 rounded-md">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-primary">
-                <Zap className="size-5 text-primary-foreground" aria-hidden="true" />
+              <span className="grid size-10 shrink-0 place-items-center rounded-md bg-navy-foreground/10">
+                <Zap className="size-5 text-navy-foreground" aria-hidden="true" />
               </span>
               <span className="min-w-0 leading-tight">
                 <span className="block text-lg font-semibold">{t("appName")}</span>
@@ -77,6 +79,7 @@ export function AppShell({ children }: { children: ReactNode }) {
                 </select>
               </label>
               <Button
+                variant="secondary"
                 className="h-11 sm:h-10"
                 onClick={() => (hasPersonalData ? setConfirmDemo(true) : loadDemo())}
               >
@@ -106,7 +109,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="print:hidden border-b border-caution bg-caution-soft">
           <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-3 sm:px-6 lg:flex-row lg:items-center lg:justify-between">
             <p className="text-sm text-caution-foreground">
-              <span className="mr-2 inline-block rounded-full bg-caution px-2.5 py-0.5 text-xs font-semibold uppercase tracking-wide text-navy">
+              <span className="mr-2 inline-block rounded-sm border border-caution bg-card px-2 py-0.5 text-xs font-semibold uppercase tracking-wide text-foreground">
                 {t("demoData")}
               </span>
               {t("demoBanner")}
@@ -134,18 +137,21 @@ export function AppShell({ children }: { children: ReactNode }) {
       </main>
 
       <footer className="print:hidden border-t border-border bg-card">
-        <div className="mx-auto flex w-full max-w-6xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-          <div className="min-w-0 space-y-1">
-            <p className="text-xs text-muted-foreground sm:text-sm">{t("footerNote")}</p>
-            <p className="text-xs font-medium text-foreground sm:text-sm">{ATTRIBUTION}</p>
+        <div className="mx-auto w-full max-w-6xl px-4 py-6 sm:px-6">
+          <div className="text-center">
+            <p className="text-sm font-medium italic text-foreground">{ATTRIBUTION}</p>
+            <p className="mt-1 text-xs text-muted-foreground">{TAGLINE}</p>
           </div>
-          <Button
-            variant="outline"
-            className="h-11 shrink-0 border-destructive/40 text-destructive hover:bg-warning-soft hover:text-destructive sm:h-9"
-            onClick={() => setConfirmClear(true)}
-          >
-            {t("clearData")}
-          </Button>
+          <div className="mt-5 flex flex-col-reverse items-center gap-3 border-t border-border pt-4 sm:flex-row sm:justify-between">
+            <Button
+              variant="outline"
+              className="h-11 border-destructive/40 text-destructive hover:bg-warning-soft hover:text-destructive sm:h-9"
+              onClick={() => setConfirmClear(true)}
+            >
+              {t("clearData")}
+            </Button>
+            <p className="max-w-xl text-center text-xs text-muted-foreground sm:text-right">{t("footerNote")}</p>
+          </div>
         </div>
       </footer>
 

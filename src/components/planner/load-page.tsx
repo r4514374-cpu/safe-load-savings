@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CircleCheck, OctagonAlert, TriangleAlert } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { useHousehold, useLabels } from "@/hooks/use-household";
@@ -27,8 +27,10 @@ export function LoadPage() {
         ? t("msgApproaching", { load: fmt.watts(totalLoad), threshold: fmt.watts(threshold), pct: fmt.percent(status.ratio), margin: fmt.watts(status.marginW) })
         : t("msgExceeded", { load: fmt.watts(totalLoad), threshold: fmt.watts(threshold), over: fmt.watts(status.overW) })
     : null;
-  const statusTone = status?.state === "exceeded" ? "border-destructive/50 bg-warning-soft text-destructive" : status?.state === "approaching" ? "border-caution bg-caution-soft text-caution-foreground" : "border-primary/30 bg-brand-soft text-brand-strong";
+  const statusTone = status?.state === "exceeded" ? "border-destructive border-l-4 bg-warning-soft text-foreground" : status?.state === "approaching" ? "border-caution border-l-4 bg-caution-soft text-foreground" : "border-border bg-card text-foreground";
   const progressTone = status?.state === "exceeded" ? "bg-destructive" : status?.state === "approaching" ? "bg-caution" : "bg-primary";
+  const StatusIcon = status?.state === "exceeded" ? OctagonAlert : status?.state === "approaching" ? TriangleAlert : CircleCheck;
+  const iconTone = status?.state === "exceeded" ? "text-destructive" : status?.state === "approaching" ? "text-caution" : "text-muted-foreground";
 
   return (
     <div className="space-y-6">
@@ -97,7 +99,7 @@ export function LoadPage() {
           </Panel>
 
           <section aria-label={t("totalLoad")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label={t("totalLoad")} value={fmt.watts(totalLoad)} tone={status?.state === "exceeded" ? "warning" : status?.state === "approaching" ? "caution" : "brand"} />
+            <StatCard label={t("totalLoad")} value={fmt.watts(totalLoad)} tone={status?.state === "exceeded" ? "warning" : status?.state === "approaching" ? "caution" : "default"} />
             <StatCard label={`${t("totalLoad")} (kW)`} value={fmt.kw(totalLoad)} />
             <StatCard label={t("threshold")} value={threshold === null ? "—" : fmt.watts(threshold)} hint={threshold === null ? t("noThreshold") : undefined} />
             <StatCard
@@ -111,13 +113,13 @@ export function LoadPage() {
           ) : threshold === null || status === null ? (
             <Panel><p className="py-3 text-center text-sm text-muted-foreground">{t("noThreshold")}</p></Panel>
           ) : (
-            <section aria-live="polite" className={`rounded-xl border p-4 sm:p-5 ${statusTone}`}>
+            <section aria-live="polite" className={`rounded-lg border p-4 sm:p-5 ${statusTone}`}>
               <div className="flex flex-wrap items-start justify-between gap-3">
-                <h2 className="font-semibold">{statusLabel}</h2>
+                <h2 className="flex items-center gap-2 font-semibold"><StatusIcon className={`size-5 shrink-0 ${iconTone}`} aria-hidden="true" />{statusLabel}</h2>
                 <span className="text-sm font-semibold tabular-nums">{t("usedOfThreshold", { pct: fmt.percent(status.ratio) })}</span>
               </div>
-              <div className="mt-3 h-3 overflow-hidden rounded-full bg-background/70" aria-hidden="true">
-                <div className={`h-full rounded-full ${progressTone}`} style={{ width: `${Math.min(status.ratio, 1) * 100}%` }} />
+              <div className="mt-3 h-2.5 overflow-hidden rounded-sm bg-secondary" aria-hidden="true">
+                <div className={`h-full rounded-sm ${progressTone}`} style={{ width: `${Math.min(status.ratio, 1) * 100}%` }} />
               </div>
               <p className="mt-3 text-sm">{statusMessage}</p>
             </section>

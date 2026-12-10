@@ -23,7 +23,7 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={cn("rounded-xl border border-border bg-card p-4 sm:p-5", className)}>
+    <section className={cn("rounded-lg border border-border bg-card p-4 sm:p-5", className)}>
       {(title || action) && (
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
           {title && <h2 className="text-base font-semibold text-navy sm:text-lg">{title}</h2>}
@@ -37,9 +37,9 @@ export function Panel({
 
 const TONES = {
   default: "border-border bg-card",
-  brand: "border-primary/30 bg-brand-soft",
-  caution: "border-caution bg-caution-soft",
-  warning: "border-destructive/50 bg-warning-soft",
+  brand: "border-brand-strong/40 bg-brand-soft",
+  caution: "border-caution border-l-4 bg-caution-soft",
+  warning: "border-destructive border-l-4 bg-warning-soft",
 } as const;
 
 export type Tone = keyof typeof TONES;
@@ -56,7 +56,7 @@ export function StatCard({
   tone?: Tone;
 }) {
   return (
-    <div className={cn("rounded-xl border p-4", TONES[tone])}>
+    <div className={cn("rounded-lg border p-4", TONES[tone])}>
       <p className="text-xs font-medium text-muted-foreground sm:text-sm">{label}</p>
       <p
         className={cn(

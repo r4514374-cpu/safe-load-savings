@@ -66,7 +66,7 @@ export function SavingsPage() {
                       aria-label={t("plannedFor", { name })}
                       aria-valuetext={t("hoursPerDay", { h: fmt.number(planned) })}
                       onChange={(event) => actions.setPlanned(appliance.id, Number(event.target.value))}
-                      className="mt-6 h-6 w-full touch-pan-y cursor-pointer accent-primary disabled:cursor-not-allowed"
+                      className="mt-6 h-6 w-full touch-pan-y cursor-pointer accent-brand-strong disabled:cursor-not-allowed"
                     />
                       <NumberField
                         id={`planned-num-${appliance.id}`}
@@ -115,7 +115,7 @@ export function SavingsPage() {
               summary={t("compareSummary", { orig: fmt.kwh(summary.baselineKwh), plan: fmt.kwh(summary.plannedKwh) })}
               items={[
                 { key: "original", label: t("original"), value: summary.baselineKwh, display: fmt.kwh(summary.baselineKwh), tone: "navy" },
-                { key: "planned", label: t("planned"), value: summary.plannedKwh, display: fmt.kwh(summary.plannedKwh), tone: "brand" },
+                { key: "planned", label: t("planned"), value: summary.plannedKwh, display: fmt.kwh(summary.plannedKwh), tone: "savings" },
               ]}
             />
             <p className="mt-5 rounded-md bg-brand-soft px-3 py-3 text-sm font-medium text-brand-strong">

@@ -130,16 +130,9 @@ export function CalculatorPage() {
     <PrintReport />
     <div className="space-y-6 print:hidden">
       <PageHeader title={t("navCalculator")} intro={t("calcIntro")} />
-      <div className="flex justify-end">
-        <Button variant="outline" onClick={() => window.print()}>
-          <Printer aria-hidden="true" />
-          {t("printButton")}
-        </Button>
-      </div>
-
       <section aria-label={t("statMonthly")} className="grid gap-3 sm:grid-cols-3">
         <StatCard label={t("statDaily")} value={fmt.kwh(totalDaily)} />
-        <StatCard label={t("statMonthly")} value={fmt.kwh(totalMonthly)} tone="brand" />
+        <StatCard label={t("statMonthly")} value={fmt.kwh(totalMonthly)} />
         <StatCard
           label={t("statCost")}
           value={estimatedCost === null ? "—" : fmt.currency(estimatedCost)}
@@ -147,11 +140,7 @@ export function CalculatorPage() {
         />
       </section>
 
-      <Panel title={t("tariffPanel")}>
-        <TariffField idPrefix="calculator" />
-        <Note className="mt-3">{t("costDisclaimer")}</Note>
-      </Panel>
-
+      <div className="grid gap-6 xl:grid-cols-[minmax(0,62fr)_minmax(0,38fr)] xl:items-start">
       <Panel
         title={t("yourAppliances")}
         action={
@@ -212,8 +201,8 @@ export function CalculatorPage() {
                           <div className="flex min-w-0 items-start justify-between gap-3">
                             <div className="min-w-0"><h4 className="break-words font-medium">{name}</h4></div>
                             <div className="flex shrink-0 gap-1">
-                              <Button variant="ghost" size="icon" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
-                              <Button variant="ghost" size="icon" aria-label={t("deleteNamed", { name })} title={t("deleteNamed", { name })} onClick={() => setDeleting(appliance)}><Trash2 aria-hidden="true" /></Button>
+                              <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
+                              <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("deleteNamed", { name })} title={t("deleteNamed", { name })} onClick={() => setDeleting(appliance)}><Trash2 aria-hidden="true" /></Button>
                             </div>
                           </div>
                           <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
@@ -222,7 +211,7 @@ export function CalculatorPage() {
                             <DataPoint label={t("colVoltage")} value={fmt.volts(appliance.volts)} />
                             <DataPoint label={t("colHours")} value={t("hoursPerDay", { h: fmt.number(appliance.hours) })} />
                           </dl>
-                          <p className="text-sm font-medium text-brand-strong">{t("colMonthly")}: {fmt.kwh(monthlyKwh(appliance, state.billingDays))}</p>
+                          <p className="text-sm font-semibold tabular-nums text-foreground">{t("colMonthly")}: {fmt.kwh(monthlyKwh(appliance, state.billingDays))}</p>
                         </article>
                       );
                     })}
@@ -231,34 +220,32 @@ export function CalculatorPage() {
               ))}
             </div>
             <div className="hidden overflow-x-auto lg:block">
-              <table className="w-full min-w-[780px] border-collapse text-left text-sm">
+              <table className="w-full min-w-[560px] border-collapse text-left text-sm">
                 <thead>
                   <tr className="border-b border-border text-xs text-muted-foreground">
                     <th className="py-3 pr-3 font-medium">{t("colAppliance")}</th>
-                    <th className="py-3 px-2 font-medium">{t("colQty")}</th>
-                    <th className="py-3 px-2 font-medium">{t("colPower")}</th>
-                    <th className="py-3 px-2 font-medium">{t("colVoltage")}</th>
-                    <th className="py-3 px-2 font-medium">{t("colHours")}</th>
-                    <th className="py-3 px-2 font-medium">{t("colMonthly")}</th>
+                    <th className="py-3 px-2 text-right font-medium">{t("colQty")}</th>
+                    <th className="py-3 px-2 text-right font-medium">{t("colPower")}</th>
+                    <th className="py-3 px-2 text-right font-medium">{t("colHours")}</th>
+                    <th className="py-3 px-2 text-right font-medium">{t("colMonthly")}</th>
                     <th className="py-3 pl-2 text-right font-medium">{t("colActions")}</th>
                   </tr>
                 </thead>
                 {groupedRows.map((group) => (
                   <tbody key={group.id} className="divide-y divide-border">
-                    <tr className="bg-secondary/70"><th colSpan={7} scope="rowgroup" className="py-2 pl-3 text-left font-semibold text-navy">{group.label}</th></tr>
+                    <tr className="bg-secondary/70"><th colSpan={6} scope="rowgroup" className="py-2 pl-3 text-left font-semibold text-navy">{group.label}</th></tr>
                     {group.appliances.map((appliance) => {
                       const name = applianceName(appliance);
                       return (
                         <tr key={appliance.id}>
-                          <td className="py-3 pr-3"><span className="block font-medium">{name}</span></td>
-                          <td className="px-2 py-3 tabular-nums">{fmt.number(appliance.quantity)}</td>
-                          <td className="px-2 py-3 tabular-nums">{fmt.watts(appliance.watts)}</td>
-                          <td className="px-2 py-3 tabular-nums">{fmt.volts(appliance.volts)}</td>
-                          <td className="px-2 py-3 tabular-nums">{fmt.number(appliance.hours)}</td>
-                          <td className="px-2 py-3 font-medium tabular-nums">{fmt.kwh(monthlyKwh(appliance, state.billingDays))}</td>
+                          <td className="py-3 pr-3"><span className="block font-medium">{name}</span><span className="block text-xs tabular-nums text-muted-foreground">{fmt.volts(appliance.volts)} {appliance.supply}</span></td>
+                          <td className="px-2 py-3 text-right tabular-nums">{fmt.number(appliance.quantity)}</td>
+                          <td className="px-2 py-3 text-right tabular-nums">{fmt.watts(appliance.watts)}</td>
+                          <td className="px-2 py-3 text-right tabular-nums">{fmt.number(appliance.hours)}</td>
+                          <td className="px-2 py-3 text-right font-semibold tabular-nums">{fmt.kwh(monthlyKwh(appliance, state.billingDays))}</td>
                           <td className="py-2 pl-2"><div className="flex justify-end gap-1">
-                            <Button variant="ghost" size="icon" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
-                            <Button variant="ghost" size="icon" aria-label={t("deleteNamed", { name })} title={t("deleteNamed", { name })} onClick={() => setDeleting(appliance)}><Trash2 aria-hidden="true" /></Button>
+                            <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
+                            <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("deleteNamed", { name })} title={t("deleteNamed", { name })} onClick={() => setDeleting(appliance)}><Trash2 aria-hidden="true" /></Button>
                           </div></td>
                         </tr>
                       );
@@ -271,18 +258,30 @@ export function CalculatorPage() {
         )}
       </Panel>
 
-      {chartItems.length > 0 && (
-        <Panel title={t("breakdownTitle")}>
-          <BarChart
-            items={chartItems}
-            summary={highest ? t("breakdownSummary", {
-              name: applianceName(highest),
-              kwh: fmt.kwh(monthlyKwh(highest, state.billingDays)),
-              pct: fmt.share(totalMonthly > 0 ? (monthlyKwh(highest, state.billingDays) / totalMonthly) * 100 : 0),
-            }) : ""}
-          />
+      <aside className="space-y-6 xl:sticky xl:top-4" aria-label={t("tariffPanel")}>
+        <Panel title={t("tariffPanel")}>
+          <TariffField idPrefix="calculator" />
+          <Note className="mt-3">{t("costDisclaimer")}</Note>
         </Panel>
-      )}
+
+      {chartItems.length > 0 && (
+          <Panel title={t("breakdownTitle")}>
+            <BarChart
+              items={chartItems}
+              summary={highest ? t("breakdownSummary", {
+                name: applianceName(highest),
+                kwh: fmt.kwh(monthlyKwh(highest, state.billingDays)),
+                pct: fmt.share(totalMonthly > 0 ? (monthlyKwh(highest, state.billingDays) / totalMonthly) * 100 : 0),
+              }) : ""}
+            />
+          </Panel>
+        )}
+        <Button variant="outline" className="h-11 w-full sm:h-10" onClick={() => window.print()}>
+          <Printer aria-hidden="true" />
+          {t("printButton")}
+        </Button>
+      </aside>
+      </div>
 
       <Modal open={catalogueOpen} onOpenChange={setCatalogueOpen} title={t("catalogueTitle")} description={t("catalogueNote")}>
         <label className="mb-4 block">
@@ -502,7 +501,7 @@ function CategoryRow({
         if (!name.trim()) { setError("errCategoryName"); return; }
         setError(onRename(category.id, name) ? null : "errCategoryExists");
       }}>{t("rename")}</Button>}
-      {!category.builtIn && <Button variant="ghost" size="icon" aria-label={t("deleteNamed", { name: category.name })} title={t("deleteNamed", { name: category.name })} disabled={used} onClick={onDelete}><Trash2 aria-hidden="true" /></Button>}
+      {!category.builtIn && <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("deleteNamed", { name: category.name })} title={t("deleteNamed", { name: category.name })} disabled={used} onClick={onDelete}><Trash2 aria-hidden="true" /></Button>}
       {used && !category.builtIn && <Note className="sm:col-span-3">{t("catInUse")}</Note>}
     </div>
   );
