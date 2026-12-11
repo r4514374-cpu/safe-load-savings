@@ -35,6 +35,33 @@ export function SavingsPage() {
         </Panel>
       ) : (
         <>
+          <section aria-label={t("unitsSaved")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            <StatCard
+              label={t("moneySaved")}
+              value={summary.savedCost === null ? "—" : fmt.currency(summary.savedCost)}
+              hint={summary.savedCost === null ? t("enterTariff") : t("forBillingPeriod", { days: state.billingDays })}
+              tone="brand"
+              featured
+            />
+            <StatCard
+              label={t("unitsSaved")}
+              value={fmt.kwh(summary.savedKwh)}
+              hint={t("forBillingPeriod", { days: state.billingDays })}
+            />
+            <StatCard
+              label={t("planCost")}
+              value={summary.plannedCost === null ? "—" : fmt.currency(summary.plannedCost)}
+              hint={summary.plannedCost === null ? t("enterTariff") : undefined}
+            />
+            <StatCard
+              label={t("origCost")}
+              value={summary.baselineCost === null ? "—" : fmt.currency(summary.baselineCost)}
+              hint={summary.baselineCost === null ? t("enterTariff") : undefined}
+            />
+            <StatCard label={t("planConsumption")} value={fmt.kwh(summary.plannedKwh)} />
+            <StatCard label={t("origConsumption")} value={fmt.kwh(summary.baselineKwh)} />
+          </section>
+
           <Panel title={t("savSliders")} action={<Button variant="outline" onClick={resetPlan}><RotateCcw aria-hidden="true" />{t("resetPlan")}</Button>}>
             <ul className="divide-y divide-border border-y border-border">
               {state.appliances.map((appliance) => {
@@ -56,18 +83,18 @@ export function SavingsPage() {
                     </div>
                     <div className="grid grid-cols-[minmax(0,1fr)_7rem] items-start gap-3">
                       <input
-                      id={`planned-${appliance.id}`}
-                      type="range"
-                      min={0}
-                      max={original}
-                      step="0.05"
-                      value={planned}
-                      disabled={original === 0}
-                      aria-label={t("plannedFor", { name })}
-                      aria-valuetext={t("hoursPerDay", { h: fmt.number(planned) })}
-                      onChange={(event) => actions.setPlanned(appliance.id, Number(event.target.value))}
-                      className="mt-6 h-6 w-full touch-pan-y cursor-pointer accent-brand-strong disabled:cursor-not-allowed"
-                    />
+                        id={`planned-${appliance.id}`}
+                        type="range"
+                        min={0}
+                        max={original}
+                        step="0.05"
+                        value={planned}
+                        disabled={original === 0}
+                        aria-label={t("plannedFor", { name })}
+                        aria-valuetext={t("hoursPerDay", { h: fmt.number(planned) })}
+                        onChange={(event) => actions.setPlanned(appliance.id, Number(event.target.value))}
+                        className="mt-6 h-6 w-full touch-pan-y cursor-pointer accent-brand-strong disabled:cursor-not-allowed"
+                      />
                       <NumberField
                         id={`planned-num-${appliance.id}`}
                         label={t("planned")}
@@ -88,27 +115,6 @@ export function SavingsPage() {
           <Panel title={t("tariffPanel")}>
             <TariffField idPrefix="savings" />
           </Panel>
-
-          <section aria-label={t("unitsSaved")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            <StatCard label={t("origConsumption")} value={fmt.kwh(summary.baselineKwh)} />
-            <StatCard label={t("planConsumption")} value={fmt.kwh(summary.plannedKwh)} />
-            <StatCard label={t("unitsSaved")} value={fmt.kwh(summary.savedKwh)} tone="brand" />
-            <StatCard
-              label={t("origCost")}
-              value={summary.baselineCost === null ? "—" : fmt.currency(summary.baselineCost)}
-              hint={summary.baselineCost === null ? t("enterTariff") : undefined}
-            />
-            <StatCard
-              label={t("planCost")}
-              value={summary.plannedCost === null ? "—" : fmt.currency(summary.plannedCost)}
-              hint={summary.plannedCost === null ? t("enterTariff") : undefined}
-            />
-            <StatCard
-              label={t("moneySaved")}
-              value={summary.savedCost === null ? "—" : fmt.currency(summary.savedCost)}
-              hint={summary.savedCost === null ? t("enterTariff") : undefined}
-            />
-          </section>
 
           <Panel title={t("compareTitle")}>
             <BarChart

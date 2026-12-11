@@ -49,11 +49,13 @@ export function StatCard({
   value,
   hint,
   tone = "default",
+  featured = false,
 }: {
   label: string;
   value: string;
   hint?: string | undefined;
   tone?: Tone;
+  featured?: boolean;
 }) {
   return (
     <div className={cn("rounded-lg border p-4", TONES[tone])}>
@@ -61,6 +63,7 @@ export function StatCard({
       <p
         className={cn(
           "mt-1 text-xl font-semibold tabular-nums text-navy sm:text-2xl",
+          featured && "text-2xl sm:text-3xl",
           tone === "brand" && "text-brand-strong",
           tone === "warning" && "text-destructive",
           tone === "caution" && "text-caution-foreground",

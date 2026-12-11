@@ -17,7 +17,7 @@ import { Toaster } from "@/components/ui/sonner";
 import { HouseholdProvider } from "@/hooks/use-household";
 import { I18nProvider } from "@/i18n";
 
-const DESCRIPTION = "Estimate household electricity use, compare simultaneous appliance loads, and explore energy savings in five Indian languages.";
+const DESCRIPTION = "Estimate household electricity use, compare simultaneous appliance loads, and explore energy savings in nine Indian languages.";
 
 function NotFoundComponent() {
   return (

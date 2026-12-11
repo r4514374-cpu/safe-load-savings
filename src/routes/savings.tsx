@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SavingsPage } from "@/components/planner/savings-page";
 
 const TITLE = "Savings Planner | Power Planner";
-const DESCRIPTION = "Compare monthly electricity use and estimated energy charges with a lower-hours plan.";
+const DESCRIPTION = "Compare electricity use and estimated energy charges for your billing period with a lower-hours plan.";
 
 export const Route = createFileRoute("/savings")({
   head: () => ({

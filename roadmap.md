@@ -12,6 +12,13 @@
 - [x] Second, finish the load-checker requirements in note two: show simultaneous load in both W and kW.
 - [x] Third, finish savings requirements in the follow-up note: quantity, rated watts, bounded numeric editing, and all cost comparisons.
 - [x] Then add editable billing days, using 30 days by default and applying the chosen period throughout monthly estimates.
-- [ ] Add the “Developed with Lovable by Kalari Lavanya” attribution watermark.
-- [ ] Re-test the updated flows and report any remaining blockers.- [ ] Expand to nine languages (add Marathi, Odia, Malayalam, Gujarati) and set footer to "Developed with Lovable by Kalari Lavanya".
+- [x] Add the “Developed with Lovable by Kalari Lavanya” attribution watermark.
+- [x] Expand to nine languages (add Marathi, Odia, Malayalam, Gujarati) and set footer to "Developed with Lovable by Kalari Lavanya".
 - [x] Add printable electricity bill (see uploaded note).
+
+## Simplified presentation
+
+- [ ] Put the estimated charge, top-appliance insight, savings and load result before supporting detail.
+- [ ] Replace misleading monthly wording with billing-period wording in all nine languages.
+- [ ] Reduce appliance-list clutter while preserving editing, categories and all calculations.
+- [ ] Re-test the updated flows, screen sizes, languages and print report.

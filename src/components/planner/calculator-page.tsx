@@ -131,31 +131,48 @@ export function CalculatorPage() {
     <div className="space-y-6 print:hidden">
       <PageHeader title={t("navCalculator")} intro={t("calcIntro")} />
       <section aria-label={t("statMonthly")} className="grid gap-3 sm:grid-cols-3">
-        <StatCard label={t("statDaily")} value={fmt.kwh(totalDaily)} />
-        <StatCard label={t("statMonthly")} value={fmt.kwh(totalMonthly)} />
         <StatCard
           label={t("statCost")}
           value={estimatedCost === null ? "—" : fmt.currency(estimatedCost)}
-          hint={estimatedCost === null ? t("enterTariff") : undefined}
+          hint={estimatedCost === null ? t("enterTariff") : t("forBillingPeriod", { days: state.billingDays })}
+          featured
+        />
+        <StatCard
+          label={t("statMonthly")}
+          value={fmt.kwh(totalMonthly)}
+          hint={t("forBillingPeriod", { days: state.billingDays })}
+        />
+        <StatCard
+          label={t("statDaily")}
+          value={fmt.kwh(totalDaily)}
+          hint={estimatedCost === null ? undefined : t("dailyCostHint", { cost: fmt.currency(estimatedCost / state.billingDays) })}
         />
       </section>
+      {highest && totalMonthly > 0 && (
+        <p className="-mt-2 text-sm text-muted-foreground">
+          {t("topApplianceInsight", {
+            name: applianceName(highest),
+            pct: fmt.share((monthlyKwh(highest, state.billingDays) / totalMonthly) * 100),
+          })}
+        </p>
+      )}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,62fr)_minmax(0,38fr)] xl:items-start">
       <Panel
         title={t("yourAppliances")}
         action={
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" onClick={() => setCategoryOpen(true)}>
-              <SlidersHorizontal aria-hidden="true" />
-              {t("manageCategories")}
+            <Button onClick={() => setCatalogueOpen(true)}>
+              <Plus aria-hidden="true" />
+              {t("addFromCatalogue")}
             </Button>
             <Button variant="outline" onClick={() => setEditorOpen(true)}>
               <Plus aria-hidden="true" />
               {t("addCustom")}
             </Button>
-            <Button onClick={() => setCatalogueOpen(true)}>
-              <Plus aria-hidden="true" />
-              {t("addFromCatalogue")}
+            <Button variant="ghost" onClick={() => setCategoryOpen(true)}>
+              <SlidersHorizontal aria-hidden="true" />
+              {t("manageCategories")}
             </Button>
           </div>
         }
@@ -199,19 +216,24 @@ export function CalculatorPage() {
                       return (
                         <article key={appliance.id} className="grid gap-3 py-4">
                           <div className="flex min-w-0 items-start justify-between gap-3">
-                            <div className="min-w-0"><h4 className="break-words font-medium">{name}</h4></div>
+                            <div className="min-w-0">
+                              <h4 className="break-words font-medium">{name}</h4>
+                              <p className="mt-0.5 text-xs tabular-nums text-muted-foreground">{fmt.volts(appliance.volts)} {appliance.supply}</p>
+                            </div>
                             <div className="flex shrink-0 gap-1">
                               <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
                               <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("deleteNamed", { name })} title={t("deleteNamed", { name })} onClick={() => setDeleting(appliance)}><Trash2 aria-hidden="true" /></Button>
                             </div>
                           </div>
-                          <dl className="grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-4">
+                          <dl className="grid grid-cols-3 gap-x-4 gap-y-2 text-sm">
                             <DataPoint label={t("colQty")} value={fmt.number(appliance.quantity)} />
                             <DataPoint label={t("colPower")} value={fmt.watts(appliance.watts)} />
-                            <DataPoint label={t("colVoltage")} value={fmt.volts(appliance.volts)} />
                             <DataPoint label={t("colHours")} value={t("hoursPerDay", { h: fmt.number(appliance.hours) })} />
                           </dl>
-                          <p className="text-sm font-semibold tabular-nums text-foreground">{t("colMonthly")}: {fmt.kwh(monthlyKwh(appliance, state.billingDays))}</p>
+                          <p className="text-sm font-semibold tabular-nums text-foreground">
+                            {fmt.kwh(monthlyKwh(appliance, state.billingDays))}
+                            {state.tariff !== null && <span className="ml-2 font-medium text-muted-foreground">· {fmt.currency(monthlyKwh(appliance, state.billingDays) * state.tariff)}</span>}
+                          </p>
                         </article>
                       );
                     })}
@@ -242,7 +264,10 @@ export function CalculatorPage() {
                           <td className="px-2 py-3 text-right tabular-nums">{fmt.number(appliance.quantity)}</td>
                           <td className="px-2 py-3 text-right tabular-nums">{fmt.watts(appliance.watts)}</td>
                           <td className="px-2 py-3 text-right tabular-nums">{fmt.number(appliance.hours)}</td>
-                          <td className="px-2 py-3 text-right font-semibold tabular-nums">{fmt.kwh(monthlyKwh(appliance, state.billingDays))}</td>
+                          <td className="px-2 py-3 text-right tabular-nums">
+                            <span className="block font-semibold">{fmt.kwh(monthlyKwh(appliance, state.billingDays))}</span>
+                            {state.tariff !== null && <span className="block text-xs text-muted-foreground">{fmt.currency(monthlyKwh(appliance, state.billingDays) * state.tariff)}</span>}
+                          </td>
                           <td className="py-2 pl-2"><div className="flex justify-end gap-1">
                             <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
                             <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("deleteNamed", { name })} title={t("deleteNamed", { name })} onClick={() => setDeleting(appliance)}><Trash2 aria-hidden="true" /></Button>
@@ -296,7 +321,7 @@ export function CalculatorPage() {
             const name = applianceName({ presetId: preset.id, customName: null });
             return <li key={preset.id} className="flex min-w-0 items-center justify-between gap-3 py-3">
               <div className="min-w-0"><p className="break-words font-medium">{name}</p><p className="text-xs text-muted-foreground">{categoryName(preset.categoryId)} · {fmt.watts(preset.watts)} · {t("hoursPerDay", { h: fmt.number(preset.hours) })}</p></div>
-              <Button className="shrink-0" variant="outline" onClick={() => addPreset(preset)}>{t("addNamed", { name })}</Button>
+              <Button className="shrink-0" variant="outline" aria-label={t("addNamed", { name })} onClick={() => addPreset(preset)}>{t("add")}</Button>
             </li>;
           })}
         </ul>

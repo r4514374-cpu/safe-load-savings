@@ -98,16 +98,6 @@ export function LoadPage() {
             </div>
           </Panel>
 
-          <section aria-label={t("totalLoad")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            <StatCard label={t("totalLoad")} value={fmt.watts(totalLoad)} tone={status?.state === "exceeded" ? "warning" : status?.state === "approaching" ? "caution" : "default"} />
-            <StatCard label={`${t("totalLoad")} (kW)`} value={fmt.kw(totalLoad)} />
-            <StatCard label={t("threshold")} value={threshold === null ? "—" : fmt.watts(threshold)} hint={threshold === null ? t("noThreshold") : undefined} />
-            <StatCard
-              label={status?.state === "exceeded" ? t("overLabel") : t("marginLabel")}
-              value={status === null ? "—" : fmt.watts(status.state === "exceeded" ? status.overW : status.marginW)}
-            />
-          </section>
-
           {!selected.length ? (
             <Panel><p className="py-3 text-center text-sm text-muted-foreground">{t("noneSelected")}</p></Panel>
           ) : threshold === null || status === null ? (
@@ -124,6 +114,16 @@ export function LoadPage() {
               <p className="mt-3 text-sm">{statusMessage}</p>
             </section>
           )}
+
+          <section aria-label={t("totalLoad")} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <StatCard label={t("totalLoad")} value={fmt.watts(totalLoad)} tone={status?.state === "exceeded" ? "warning" : status?.state === "approaching" ? "caution" : "default"} />
+            <StatCard label={`${t("totalLoad")} (kW)`} value={fmt.kw(totalLoad)} />
+            <StatCard label={t("threshold")} value={threshold === null ? "—" : fmt.watts(threshold)} hint={threshold === null ? t("noThreshold") : undefined} />
+            <StatCard
+              label={status?.state === "exceeded" ? t("overLabel") : t("marginLabel")}
+              value={status === null ? "—" : fmt.watts(status.state === "exceeded" ? status.overW : status.marginW)}
+            />
+          </section>
         </>
       )}
 
