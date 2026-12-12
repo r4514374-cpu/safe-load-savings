@@ -1,6 +1,13 @@
 import { useHousehold, useLabels } from "@/hooks/use-household";
 import { useI18n } from "@/i18n";
-import { dailyKwh, monthlyKwh, totalDailyKwh, totalMonthlyKwh } from "@/lib/energy";
+import {
+  calculateEnergyCharge,
+  dailyKwh,
+  monthlyKwh,
+  slabChargeBreakdown,
+  totalDailyKwh,
+  totalMonthlyKwh,
+} from "@/lib/energy";
 
 export const ATTRIBUTION = "Developed with Lovable by Kalari Lavanya";
 
@@ -12,7 +19,8 @@ export function PrintReport() {
   const days = state.billingDays;
   const totalDaily = totalDailyKwh(state.appliances);
   const totalPeriod = totalMonthlyKwh(state.appliances, days);
-  const cost = state.tariff === null ? null : totalPeriod * state.tariff;
+  const cost = calculateEnergyCharge(totalPeriod, state.tariff, state.tariffMode, state.slabs);
+  const slabRows = state.tariffMode === "slab" ? slabChargeBreakdown(totalPeriod, state.slabs) : null;
   const date = new Intl.DateTimeFormat(`${locale}-u-nu-latn`, { dateStyle: "long" }).format(new Date());
   const th = "border border-neutral-400 px-1.5 py-1 text-left align-bottom font-semibold";
   const td = "border border-neutral-400 px-1.5 py-1 align-top";
@@ -68,8 +76,12 @@ export function PrintReport() {
         <section>
           <h2 className="mb-1 text-sm font-bold">{t("printAssumptions")}</h2>
           <dl className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
-            <dt>{t("printTariffLabel")}</dt>
-            <dd className="font-medium">{state.tariff === null ? t("printNotEntered") : t("printTariffValue", { rate: fmt.currency(state.tariff) })}</dd>
+            <dt>{t("printTariffMode")}</dt>
+            <dd className="font-medium">{t(state.tariffMode === "flat" ? "flatRate" : "slabRate")}</dd>
+            {state.tariffMode === "flat" && <>
+              <dt>{t("printTariffLabel")}</dt>
+              <dd className="font-medium">{state.tariff === null ? t("printNotEntered") : t("printTariffValue", { rate: fmt.currency(state.tariff) })}</dd>
+            </>}
             <dt>{t("billingDays")}</dt>
             <dd className="font-medium">{t("printPeriodValue", { days })}</dd>
           </dl>
@@ -85,6 +97,26 @@ export function PrintReport() {
           </dl>
         </section>
       </div>
+
+      {slabRows && (
+        <section className="mt-4 break-inside-avoid">
+          <h2 className="mb-1 text-sm font-bold">{t("slabBreakdown")}</h2>
+          <table className="w-full table-fixed border-collapse">
+            <thead className="bg-neutral-100"><tr>
+              <th className={th}>{t("billingPeriod")}</th><th className={th}>{t("slabUnits")}</th>
+              <th className={th}>{t("slabRatePerUnit")}</th><th className={th}>{t("slabCharge")}</th>
+            </tr></thead>
+            <tbody>{slabRows.map((row) => <tr key={row.id}>
+              <td className={td}>{row.to === null
+                ? t("slabRangeOpen", { from: fmt.number(row.from) })
+                : t("slabRangeLimited", { from: fmt.number(row.from), to: fmt.number(row.to) })}</td>
+              <td className={num}>{fmt.kwh(row.units)}</td>
+              <td className={num}>{fmt.currency(row.rate)}</td>
+              <td className={num}>{fmt.currency(row.charge)}</td>
+            </tr>)}</tbody>
+          </table>
+        </section>
+      )}
 
       <footer className="mt-5 border-t border-neutral-400 pt-2 break-inside-avoid">
         <p>{t("printDisclaimer")}</p>

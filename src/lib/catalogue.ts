@@ -2,6 +2,7 @@ import type { SupplyType } from "./energy";
 
 export const BUILT_IN_CATEGORIES = [
   "cooling",
+  "comfort",
   "lighting",
   "kitchen",
   "home",
@@ -45,7 +46,14 @@ export type PresetId =
   | "laptop"
   | "desktop"
   | "router"
-  | "setTopBox";
+  | "setTopBox"
+  | "inverter"
+  | "evCharger"
+  | "dishwasher"
+  | "hairDryer"
+  | "roomHeater"
+  | "chimney"
+  | "solarPump";
 
 const p = (
   id: PresetId,
@@ -80,6 +88,13 @@ export const PRESETS: readonly Preset[] = [
   p("desktop", "electronics", 200, 6),
   p("router", "electronics", 10, 24, 12, "DC"),
   p("setTopBox", "electronics", 15, 4, 12, "DC"),
+  p("inverter", "comfort", 120, 4),
+  p("evCharger", "electronics", 3300, 2),
+  p("dishwasher", "kitchen", 1200, 1),
+  p("hairDryer", "comfort", 1000, 0.25),
+  p("roomHeater", "comfort", 2000, 3),
+  p("chimney", "kitchen", 150, 1),
+  p("solarPump", "water", 750, 4),
 ];
 
 export const findPreset = (id: string | null): Preset | undefined =>

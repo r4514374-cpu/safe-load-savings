@@ -15,7 +15,14 @@ export function SavingsPage() {
   const { state, actions } = useHousehold();
   const { t, fmt } = useI18n();
   const { applianceName } = useLabels();
-  const summary = savingsSummary(state.appliances, state.planned, state.tariff, state.billingDays);
+  const summary = savingsSummary(
+    state.appliances,
+    state.planned,
+    state.tariff,
+    state.billingDays,
+    state.tariffMode,
+    state.slabs,
+  );
 
   function resetPlan() {
     actions.resetPlanned();

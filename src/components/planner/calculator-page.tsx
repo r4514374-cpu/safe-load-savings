@@ -21,6 +21,7 @@ import { TariffField } from "@/components/planner/tariff-field";
 import { PrintReport } from "@/components/planner/print-report";
 import { PRESETS, type Preset } from "@/lib/catalogue";
 import {
+  calculateEnergyCharge,
   monthlyKwh,
   totalDailyKwh,
   totalMonthlyKwh,
@@ -73,7 +74,12 @@ export function CalculatorPage() {
 
   const totalDaily = totalDailyKwh(state.appliances);
   const totalMonthly = totalMonthlyKwh(state.appliances, state.billingDays);
-  const estimatedCost = state.tariff === null ? null : totalMonthly * state.tariff;
+  const estimatedCost = calculateEnergyCharge(
+    totalMonthly,
+    state.tariff,
+    state.tariffMode,
+    state.slabs,
+  );
   const catalogue = useMemo(
     () => PRESETS.filter((preset) => applianceName({ presetId: preset.id, customName: null }).toLocaleLowerCase(locale).includes(search.trim().toLocaleLowerCase(locale))),
     [applianceName, locale, search],
@@ -232,7 +238,7 @@ export function CalculatorPage() {
                           </dl>
                           <p className="text-sm font-semibold tabular-nums text-foreground">
                             {fmt.kwh(monthlyKwh(appliance, state.billingDays))}
-                            {state.tariff !== null && <span className="ml-2 font-medium text-muted-foreground">· {fmt.currency(monthlyKwh(appliance, state.billingDays) * state.tariff)}</span>}
+                            {state.tariffMode === "flat" && state.tariff !== null && <span className="ml-2 font-medium text-muted-foreground">· {fmt.currency(monthlyKwh(appliance, state.billingDays) * state.tariff)}</span>}
                           </p>
                         </article>
                       );
@@ -266,7 +272,7 @@ export function CalculatorPage() {
                           <td className="px-2 py-3 text-right tabular-nums">{fmt.number(appliance.hours)}</td>
                           <td className="px-2 py-3 text-right tabular-nums">
                             <span className="block font-semibold">{fmt.kwh(monthlyKwh(appliance, state.billingDays))}</span>
-                            {state.tariff !== null && <span className="block text-xs text-muted-foreground">{fmt.currency(monthlyKwh(appliance, state.billingDays) * state.tariff)}</span>}
+                            {state.tariffMode === "flat" && state.tariff !== null && <span className="block text-xs text-muted-foreground">{fmt.currency(monthlyKwh(appliance, state.billingDays) * state.tariff)}</span>}
                           </td>
                           <td className="py-2 pl-2"><div className="flex justify-end gap-1">
                             <Button variant="ghost" size="icon" className="size-11 lg:size-9" aria-label={t("editNamed", { name })} title={t("editNamed", { name })} onClick={() => { setEditing(appliance); setEditorOpen(true); }}><Pencil aria-hidden="true" /></Button>
@@ -286,6 +292,7 @@ export function CalculatorPage() {
       <aside className="space-y-6 xl:sticky xl:top-4" aria-label={t("tariffPanel")}>
         <Panel title={t("tariffPanel")}>
           <TariffField idPrefix="calculator" />
+          {state.tariffMode === "slab" && <Note className="mt-3">{t("slabPerApplianceNote")}</Note>}
           <Note className="mt-3">{t("costDisclaimer")}</Note>
         </Panel>
 

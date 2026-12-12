@@ -18,7 +18,14 @@
 
 ## Simplified presentation
 
-- [ ] Put the estimated charge, top-appliance insight, savings and load result before supporting detail.
-- [ ] Replace misleading monthly wording with billing-period wording in all nine languages.
-- [ ] Reduce appliance-list clutter while preserving editing, categories and all calculations.
-- [ ] Re-test the updated flows, screen sizes, languages and print report.
+- [x] Put the estimated charge, top-appliance insight, savings and load result before supporting detail.
+- [x] Replace misleading monthly wording with billing-period wording in all nine languages.
+- [x] Reduce appliance-list clutter while preserving editing, categories and all calculations.
+
+## Final completion
+
+- [ ] Add seven catalogue appliances and a Comfort & Care category in all nine languages.
+- [ ] Add optional progressive slab pricing with editable sample slabs, persistence, savings and print support.
+- [ ] Add calculation tests for slab boundaries, invalid settings and slab-based savings.
+- [ ] Re-test updated flows, custom appliances and categories, screen sizes, languages, dark mode and print report.
+- [ ] Native-speaker review of Marathi, Odia, Malayalam and Gujarati (requires fluent reviewers outside this workspace).

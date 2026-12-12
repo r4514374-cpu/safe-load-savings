@@ -2,11 +2,12 @@ import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 
 import { BUILT_IN_CATEGORIES, findPreset, isBuiltInCategory } from "@/lib/catalogue";
-import type { Appliance } from "@/lib/energy";
+import type { Appliance, TariffMode, TariffSlab } from "@/lib/energy";
 import { canDeleteCategory } from "@/lib/category-rules";
 import {
   buildDemoState,
   emptyState,
+  sampleSlabs,
   sanitizeState,
   type HouseholdState,
 } from "@/lib/household-state";
@@ -29,6 +30,10 @@ interface Actions {
   renameCategory: (id: string, name: string) => void;
   deleteCategory: (id: string) => void;
   setTariff: (tariff: number | null) => void;
+  setTariffMode: (mode: TariffMode) => void;
+  addSlab: () => void;
+  updateSlab: (id: string, patch: Partial<Omit<TariffSlab, "id">>) => void;
+  removeSlab: (id: string) => void;
   setBillingDays: (days: number) => void;
   setThreshold: (threshold: number | null) => void;
   /** units = null removes the appliance from the simultaneous selection. */
@@ -114,6 +119,38 @@ export function HouseholdProvider({ children }: { children: ReactNode }) {
             : s,
         ),
       setTariff: (tariff) => setState((s) => ({ ...s, tariff })),
+      setTariffMode: (tariffMode) =>
+        setState((s) => ({
+          ...s,
+          tariffMode,
+          slabs: tariffMode === "slab" && s.slabs.length === 0 ? sampleSlabs(newId) : s.slabs,
+        })),
+      addSlab: () =>
+        setState((s) => {
+          const slabs = s.slabs.length > 0 ? [...s.slabs] : sampleSlabs(newId);
+          const last = slabs.at(-1);
+          if (!last) return s;
+          const previousLimit = slabs.at(-2)?.upTo ?? 0;
+          slabs[slabs.length - 1] = { ...last, upTo: previousLimit + 100 };
+          return {
+            ...s,
+            tariffMode: "slab",
+            slabs: [...slabs, { id: newId(), upTo: null, rate: last.rate }],
+          };
+        }),
+      updateSlab: (id, patch) =>
+        setState((s) => ({
+          ...s,
+          slabs: s.slabs.map((slab) => (slab.id === id ? { ...slab, ...patch } : slab)),
+        })),
+      removeSlab: (id) =>
+        setState((s) => {
+          if (s.slabs.length <= 1) return s;
+          const slabs = s.slabs.filter((slab) => slab.id !== id);
+          const last = slabs.at(-1);
+          if (last) slabs[slabs.length - 1] = { ...last, upTo: null };
+          return { ...s, slabs };
+        }),
       setBillingDays: (billingDays) => setState((s) => ({ ...s, billingDays })),
       setThreshold: (threshold) => setState((s) => ({ ...s, threshold })),
       setRunning: (id, units) =>

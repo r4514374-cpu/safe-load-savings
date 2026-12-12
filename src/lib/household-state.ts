@@ -1,5 +1,11 @@
 import { findPreset, type PresetId } from "./catalogue";
-import { BILLING_DAYS, type Appliance } from "./energy";
+import {
+  BILLING_DAYS,
+  slabChargeBreakdown,
+  type Appliance,
+  type TariffMode,
+  type TariffSlab,
+} from "./energy";
 
 export interface CustomCategory {
   id: string;
@@ -9,8 +15,10 @@ export interface CustomCategory {
 export interface HouseholdState {
   appliances: Appliance[];
   customCategories: CustomCategory[];
-  /** ₹ per kWh. Null until the user enters their own rate. */
+  /** Flat ₹ per kWh. Null until the user enters their own rate. */
   tariff: number | null;
+  tariffMode: TariffMode;
+  slabs: TariffSlab[];
   /** User-entered billing period; defaults to 30 days. */
   billingDays: number;
   /** Comparison threshold in watts. Null until the user enters one. */
@@ -26,6 +34,8 @@ export const emptyState = (): HouseholdState => ({
   appliances: [],
   customCategories: [],
   tariff: null,
+  tariffMode: "flat",
+  slabs: [],
   billingDays: BILLING_DAYS,
   threshold: null,
   loadSelection: {},
@@ -35,6 +45,22 @@ export const emptyState = (): HouseholdState => ({
 
 export const DEMO_TARIFF = 8;
 export const DEMO_THRESHOLD_W = 3000;
+
+export const SAMPLE_SLAB_VALUES = [
+  { upTo: 100, rate: 3.5 },
+  { upTo: 200, rate: 5 },
+  { upTo: null, rate: 7.5 },
+] as const;
+
+export const sampleSlabs = (makeId: () => string): TariffSlab[] =>
+  SAMPLE_SLAB_VALUES.map((slab) => ({ ...slab, id: makeId() }));
+
+export const isSampleSlabs = (slabs: TariffSlab[]) =>
+  slabs.length === SAMPLE_SLAB_VALUES.length &&
+  slabs.every((slab, index) => {
+    const sample = SAMPLE_SLAB_VALUES[index];
+    return sample !== undefined && slab.upTo === sample.upTo && slab.rate === sample.rate;
+  });
 
 const DEMO_ROWS: {
   presetId: PresetId;
@@ -118,7 +144,23 @@ export function sanitizeState(raw: unknown): HouseholdState {
     }
   }
   const ids = new Set(state.appliances.map((a) => a.id));
-  state.tariff = isNum(raw["tariff"]) ? raw["tariff"] : null;
+  state.tariff = isNum(raw["tariff"]) && raw["tariff"] >= 0 ? raw["tariff"] : null;
+  state.tariffMode = raw["tariffMode"] === "slab" ? "slab" : "flat";
+  if (Array.isArray(raw["slabs"])) {
+    for (const slab of raw["slabs"]) {
+      if (!isObj(slab) || typeof slab["id"] !== "string" || !isNum(slab["rate"])) continue;
+      const upTo = slab["upTo"];
+      if (upTo !== null && !isNum(upTo)) continue;
+      state.slabs.push({ id: slab["id"], upTo, rate: slab["rate"] });
+    }
+  }
+  // A damaged or incomplete slab save falls back to a valid editable example.
+  if (slabChargeBreakdown(0, state.slabs) === null) {
+    let recovered = 0;
+    state.slabs = state.tariffMode === "slab"
+      ? sampleSlabs(() => `recovered-${recovered++}`)
+      : [];
+  }
   const billingDays = raw["billingDays"];
   state.billingDays = isNum(billingDays) && Number.isSafeInteger(billingDays) && billingDays >= 1
     ? billingDays

@@ -1,15 +1,18 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  calculateEnergyCharge,
   energyCharge,
   loadStatus,
   monthlyKwh,
   savingsSummary,
+  slabChargeBreakdown,
   totalMonthlyKwh,
   totalSimultaneousLoadW,
   validate,
 } from "@/lib/energy";
 import { buildDemoState, emptyState, sanitizeState } from "@/lib/household-state";
+import { BUILT_IN_CATEGORIES, PRESETS } from "@/lib/catalogue";
 
 function demo() {
   let n = 0;
@@ -81,6 +84,74 @@ describe("billing period", () => {
 
   it("keeps a saved billing period after reload", () => {
     expect(sanitizeState({ billingDays: 31 }).billingDays).toBe(31);
+  });
+});
+
+describe("progressive slab tariffs", () => {
+  const slabs = [
+    { id: "s1", upTo: 100, rate: 3.5 },
+    { id: "s2", upTo: 200, rate: 5 },
+    { id: "s3", upTo: null, rate: 7.5 },
+  ];
+
+  it("charges 250 units as 100 × ₹3.50 + 100 × ₹5 + 50 × ₹7.50 = ₹1,225", () => {
+    expect(calculateEnergyCharge(250, null, "slab", slabs)).toBeCloseTo(1225, 6);
+    const rows = slabChargeBreakdown(250, slabs);
+    expect(rows?.map((row) => row.units)).toEqual([100, 100, 50]);
+    expect(rows?.map((row) => row.charge)).toEqual([350, 500, 375]);
+  });
+
+  it("respects the 100-unit and 200-unit slab boundaries", () => {
+    expect(calculateEnergyCharge(100, null, "slab", slabs)).toBeCloseTo(350, 6);
+    expect(calculateEnergyCharge(200, null, "slab", slabs)).toBeCloseTo(850, 6);
+    expect(calculateEnergyCharge(100.5, null, "slab", slabs)).toBeCloseTo(353.75, 6);
+  });
+
+  it("calculates demo slab savings as the difference between whole-household bills", () => {
+    const state = demo();
+    const summary = savingsSummary(
+      state.appliances,
+      state.planned,
+      state.tariff,
+      state.billingDays,
+      "slab",
+      slabs,
+    );
+    expect(summary.savedKwh).toBeCloseTo(90, 6);
+    expect(summary.baselineCost).toBeCloseTo(2076.1, 6);
+    expect(summary.plannedCost).toBeCloseTo(1401.1, 6);
+    expect(summary.savedCost).toBeCloseTo(675, 6);
+  });
+
+  it("requires increasing whole-unit limits and a final open-ended slab", () => {
+    expect(slabChargeBreakdown(250, [{ id: "bad", upTo: 100, rate: 4 }])).toBeNull();
+    expect(slabChargeBreakdown(250, [
+      { id: "s1", upTo: 100, rate: 3.5 },
+      { id: "s2", upTo: 100, rate: 5 },
+      { id: "s3", upTo: null, rate: 7.5 },
+    ])).toBeNull();
+    expect(validate.slabLimit("150", 100, 200)).toEqual({ ok: true, value: 150 });
+    expect(validate.slabLimit("100", 100, 200).ok).toBe(false);
+    expect(validate.slabLimit("200", 100, 200).ok).toBe(false);
+    expect(validate.slabLimit("150.5", 100, 200).ok).toBe(false);
+  });
+
+  it("persists slab settings and keeps older flat-rate saves compatible", () => {
+    const saved = sanitizeState({ tariffMode: "slab", slabs });
+    expect(saved.tariffMode).toBe("slab");
+    expect(saved.slabs).toEqual(slabs);
+    expect(sanitizeState({}).tariffMode).toBe("flat");
+    expect(emptyState().slabs).toEqual([]);
+  });
+});
+
+describe("expanded appliance catalogue", () => {
+  it("includes seven categories and 29 editable appliance presets", () => {
+    expect(BUILT_IN_CATEGORIES).toContain("comfort");
+    expect(BUILT_IN_CATEGORIES).toHaveLength(7);
+    expect(PRESETS).toHaveLength(29);
+    expect(PRESETS.filter((preset) => preset.categoryId === "comfort").map((preset) => preset.id))
+      .toEqual(["inverter", "hairDryer", "roomHeater"]);
   });
 });
 
