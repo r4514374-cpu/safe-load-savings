@@ -200,14 +200,15 @@ export const validate = {
   plannedHours: (t: string, original: number) => check(t, (n) => n >= 0 && n <= original, "errPlanned"),
   billingDays: (t: string) => check(t, (n) => Number.isSafeInteger(n) && n >= 1, "errBillingDays"),
   tariff: (t: string) => check(t, (n) => n >= 0, "errTariff"),
-  slabLimit: (t: string, previous: number, next: number | null) => {
+  slabLimit: (t: string, previous: number, next: number | null): Parsed => {
     const parsed = parseDecimal(t);
     if (parsed === null) return { ok: false, error: "errNumber" };
     const valid = Number.isSafeInteger(parsed) && parsed > previous &&
       (next === null || parsed < next);
-    return valid
-      ? { ok: true, value: parsed }
-      : { ok: false, error: next === null ? "errSlabLimitMin" : "errSlabLimitRange" };
+    if (!valid) {
+      return { ok: false, error: next === null ? "errSlabLimitMin" : "errSlabLimitRange" };
+    }
+    return { ok: true, value: parsed };
   },
   threshold: (t: string) => check(t, (n) => n > 0, "errThreshold"),
   simultaneous: (t: string, installed: number) =>
