@@ -78,7 +78,7 @@ export function slabChargeBreakdown(kwh: number, slabs: TariffSlab[]): SlabCharg
     const units = Math.max(0, Math.min(kwh, end) - previousLimit);
     rows.push({
       id: slab.id,
-      from: index === 0 ? 0 : previousLimit + 1,
+      from: slab.upTo === null ? previousLimit : index === 0 ? 0 : previousLimit + 1,
       to: slab.upTo,
       units,
       rate: slab.rate,

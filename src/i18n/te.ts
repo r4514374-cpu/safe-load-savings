@@ -2,6 +2,9 @@ import type { Dict } from "./en";
 
 export const te: Dict = {
   appName: "Power Planner",
+  darkMode: "డార్క్ మోడ్‌కు మారండి",
+  lightMode: "లైట్ మోడ్‌కు మారండి",
+  slabRangeLabel: "యూనిట్ పరిధి",
   appTagline: "Energy Data Studio",
   navLabel: "ప్రధాన విభాగాలు",
   navCalculator: "విద్యుత్ కాలిక్యులేటర్",

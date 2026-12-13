@@ -133,6 +133,15 @@
 
 .dark {
   color-scheme: dark;
+  --navy: oklch(0.88 0.028 155);
+  --navy-foreground: oklch(0.18 0.025 155);
+  --navy-muted: oklch(0.3 0.03 155);
+  --brand-soft: oklch(0.26 0.035 155);
+  --brand-strong: oklch(0.78 0.14 155);
+  --caution: oklch(0.8 0.14 80);
+  --caution-soft: oklch(0.27 0.035 80);
+  --caution-foreground: oklch(0.94 0.035 80);
+  --warning-soft: oklch(0.26 0.035 25);
   --background: oklch(0.129 0.042 264.695);
   --foreground: oklch(0.984 0.003 247.858);
   --card: oklch(0.208 0.042 265.755);
@@ -202,6 +211,13 @@
   body {
     background: white !important;
     color: black !important;
+  }
+  .print-report {
+    --border: oklch(0.65 0 0);
+    --foreground: oklch(0 0 0);
+    --card: oklch(1 0 0);
+    --muted: oklch(0.96 0 0);
+    --muted-foreground: oklch(0.4 0 0);
   }
   .print-report thead {
     display: table-header-group;

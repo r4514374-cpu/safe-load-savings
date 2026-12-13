@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
-import { Calculator, Gauge, Globe, PiggyBank, Play, Zap } from "lucide-react";
-import { useState } from "react";
+import { Calculator, Gauge, Globe, Moon, PiggyBank, Play, Sun, Zap } from "lucide-react";
+import { useEffect, useState } from "react";
 import type { ReactNode } from "react";
 import { toast } from "sonner";
 
@@ -24,6 +24,25 @@ export function AppShell({ children }: { children: ReactNode }) {
   const { state, ready, hasPersonalData, actions } = useHousehold();
   const [confirmDemo, setConfirmDemo] = useState(false);
   const [confirmClear, setConfirmClear] = useState(false);
+  const [dark, setDark] = useState(false);
+
+  useEffect(() => {
+    let preferred = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    try {
+      const saved = window.localStorage.getItem("power-planner:theme");
+      if (saved === "dark" || saved === "light") preferred = saved === "dark";
+    } catch { /* Use the device preference when storage is unavailable. */ }
+    setDark(preferred);
+    document.documentElement.classList.toggle("dark", preferred);
+  }, []);
+
+  function toggleTheme() {
+    const next = !dark;
+    setDark(next);
+    document.documentElement.classList.toggle("dark", next);
+    try { window.localStorage.setItem("power-planner:theme", next ? "dark" : "light"); }
+    catch { /* The switch still works for this visit. */ }
+  }
 
   function loadDemo() {
     actions.loadDemo();
@@ -60,6 +79,16 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
 
             <div className="flex items-center gap-2">
+              <Button
+                variant="ghost"
+                size="icon"
+                className="size-11 text-navy-foreground hover:bg-navy-foreground/10 hover:text-navy-foreground sm:size-10"
+                aria-label={t(dark ? "lightMode" : "darkMode")}
+                title={t(dark ? "lightMode" : "darkMode")}
+                onClick={toggleTheme}
+              >
+                {dark ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
+              </Button>
               <label className="relative flex items-center">
                 <span className="sr-only">{t("language")}</span>
                 <Globe

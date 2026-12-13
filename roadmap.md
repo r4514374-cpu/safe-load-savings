@@ -24,8 +24,8 @@
 
 ## Final completion
 
-- [ ] Add seven catalogue appliances and a Comfort & Care category in all nine languages.
-- [ ] Add optional progressive slab pricing with editable sample slabs, persistence, savings and print support.
-- [ ] Add calculation tests for slab boundaries, invalid settings and slab-based savings.
-- [ ] Re-test updated flows, custom appliances and categories, screen sizes, languages, dark mode and print report.
+- [x] Add seven catalogue appliances and a Comfort & Care category in all nine languages.
+- [x] Add optional progressive slab pricing with editable sample slabs, persistence, savings and print support.
+- [x] Add calculation tests for slab boundaries, invalid settings and slab-based savings.
+- [x] Re-test updated flows, custom appliances and categories, screen sizes, languages, dark mode and print report.
 - [ ] Native-speaker review of Marathi, Odia, Malayalam and Gujarati (requires fluent reviewers outside this workspace).

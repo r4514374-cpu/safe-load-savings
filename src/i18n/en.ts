@@ -1,5 +1,8 @@
 export const en = {
   appName: "Power Planner",
+  darkMode: "Switch to dark mode",
+  lightMode: "Switch to light mode",
+  slabRangeLabel: "Unit range",
   appTagline: "Energy Data Studio",
   navLabel: "Main sections",
   navCalculator: "Electricity Calculator",

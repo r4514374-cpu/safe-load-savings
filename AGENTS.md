@@ -34,3 +34,5 @@ use the editor.
 - Keep household values and language preferences in browser `localStorage`; the imported planner has no shared database or user accounts, so adding a backend would change its data model without a source requirement.
 - The bill estimate prints via `window.print()` with a print-only `PrintReport`; screens use `print:hidden`. Why: no PDF library or external service needed.
 - Every dictionary in `src/i18n` is typed `Dict`, so a new key must be added to all nine languages or the typecheck fails.
+- Calculate progressive tariffs and savings through the shared energy helpers; slab savings are the difference between whole-household bills, and individual appliance rupee estimates remain flat-rate only to avoid misleading allocations.
+- Apply the saved or device theme after hydration in the shared shell, and override print-report tokens to monochrome so theme choice never affects printed readability.

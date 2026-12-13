@@ -90,7 +90,7 @@ export function TariffField({ idPrefix }: { idPrefix: string }) {
           <ol className="divide-y divide-border border-y border-border">
             {state.slabs.map((slab, index) => {
               const previousLimit = index === 0 ? 0 : (state.slabs[index - 1]?.upTo ?? 0);
-              const from = index === 0 ? 0 : previousLimit + 1;
+              const from = slab.upTo === null ? previousLimit : index === 0 ? 0 : previousLimit + 1;
               const nextLimit = state.slabs[index + 1]?.upTo ?? null;
               return (
                 <li key={slab.id} className="py-3">

@@ -22,13 +22,13 @@ export function PrintReport() {
   const cost = calculateEnergyCharge(totalPeriod, state.tariff, state.tariffMode, state.slabs);
   const slabRows = state.tariffMode === "slab" ? slabChargeBreakdown(totalPeriod, state.slabs) : null;
   const date = new Intl.DateTimeFormat(`${locale}-u-nu-latn`, { dateStyle: "long" }).format(new Date());
-  const th = "border border-neutral-400 px-1.5 py-1 text-left align-bottom font-semibold";
-  const td = "border border-neutral-400 px-1.5 py-1 align-top";
+  const th = "border border-border px-1.5 py-1 text-left align-bottom font-semibold";
+  const td = "border border-border px-1.5 py-1 align-top";
   const num = `${td} text-right tabular-nums whitespace-nowrap`;
 
   return (
-    <article className="print-report hidden bg-white text-[11px] leading-snug text-black print:block">
-      <header className="border-b-2 border-black pb-2">
+    <article className="print-report hidden bg-card text-[11px] leading-snug text-foreground print:block">
+      <header className="border-b-2 border-foreground pb-2">
         <p className="text-sm font-semibold">{t("appName")} – {t("appTagline")}</p>
         <h1 className="text-xl font-bold">{t("printTitle")}</h1>
         <p>{t("printDate", { date })}</p>
@@ -43,7 +43,7 @@ export function PrintReport() {
             <col className="w-[22%]" /><col className="w-[15%]" /><col className="w-[7%]" /><col className="w-[10%]" />
             <col className="w-[9%]" /><col className="w-[9%]" /><col className="w-[13%]" /><col className="w-[15%]" />
           </colgroup>
-          <thead className="bg-neutral-100">
+          <thead className="bg-muted">
             <tr>
               <th className={th}>{t("colAppliance")}</th>
               <th className={th}>{t("printCategory")}</th>
@@ -102,8 +102,8 @@ export function PrintReport() {
         <section className="mt-4 break-inside-avoid">
           <h2 className="mb-1 text-sm font-bold">{t("slabBreakdown")}</h2>
           <table className="w-full table-fixed border-collapse">
-            <thead className="bg-neutral-100"><tr>
-              <th className={th}>{t("billingPeriod")}</th><th className={th}>{t("slabUnits")}</th>
+            <thead className="bg-muted"><tr>
+              <th className={th}>{t("slabRangeLabel")}</th><th className={th}>{t("slabUnits")}</th>
               <th className={th}>{t("slabRatePerUnit")}</th><th className={th}>{t("slabCharge")}</th>
             </tr></thead>
             <tbody>{slabRows.map((row) => <tr key={row.id}>
@@ -118,9 +118,9 @@ export function PrintReport() {
         </section>
       )}
 
-      <footer className="mt-5 border-t border-neutral-400 pt-2 break-inside-avoid">
+      <footer className="mt-5 border-t border-border pt-2 break-inside-avoid">
         <p>{t("printDisclaimer")}</p>
-        <p className="mt-2 text-neutral-600">{ATTRIBUTION}</p>
+        <p className="mt-2 text-center italic text-muted-foreground">{ATTRIBUTION}</p>
       </footer>
     </article>
   );

@@ -99,12 +99,14 @@ describe("progressive slab tariffs", () => {
     const rows = slabChargeBreakdown(250, slabs);
     expect(rows?.map((row) => row.units)).toEqual([100, 100, 50]);
     expect(rows?.map((row) => row.charge)).toEqual([350, 500, 375]);
+    expect(rows?.at(-1)?.from).toBe(200);
   });
 
   it("respects the 100-unit and 200-unit slab boundaries", () => {
     expect(calculateEnergyCharge(100, null, "slab", slabs)).toBeCloseTo(350, 6);
     expect(calculateEnergyCharge(200, null, "slab", slabs)).toBeCloseTo(850, 6);
-    expect(calculateEnergyCharge(100.5, null, "slab", slabs)).toBeCloseTo(353.75, 6);
+    // The extra half unit is in the ₹5 slab: ₹350 + ₹2.50.
+    expect(calculateEnergyCharge(100.5, null, "slab", slabs)).toBeCloseTo(352.5, 6);
   });
 
   it("calculates demo slab savings as the difference between whole-household bills", () => {

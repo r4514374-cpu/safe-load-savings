@@ -2,6 +2,9 @@ import type { Dict } from "./en";
 
 export const ml: Dict = {
   appName: "Power Planner",
+  darkMode: "ഇരുണ്ട മോഡിലേക്ക് മാറുക",
+  lightMode: "ലൈറ്റ് മോഡിലേക്ക് മാറുക",
+  slabRangeLabel: "യൂണിറ്റ് പരിധി",
   appTagline: "Energy Data Studio",
   navLabel: "പ്രധാന വിഭാഗങ്ങൾ",
   navCalculator: "വൈദ്യുതി കാൽക്കുലേറ്റർ",

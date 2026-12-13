@@ -2,6 +2,9 @@ import type { Dict } from "./en";
 
 export const kn: Dict = {
   appName: "Power Planner",
+  darkMode: "ಡಾರ್ಕ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ",
+  lightMode: "ಲೈಟ್ ಮೋಡ್‌ಗೆ ಬದಲಿಸಿ",
+  slabRangeLabel: "ಯೂನಿಟ್ ವ್ಯಾಪ್ತಿ",
   appTagline: "Energy Data Studio",
   navLabel: "ಮುಖ್ಯ ವಿಭಾಗಗಳು",
   navCalculator: "ವಿದ್ಯುತ್ ಕ್ಯಾಲ್ಕುಲೇಟರ್",

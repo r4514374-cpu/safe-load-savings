@@ -2,6 +2,9 @@ import type { Dict } from "./en";
 
 export const ta: Dict = {
   appName: "Power Planner",
+  darkMode: "இருண்ட தோற்றத்திற்கு மாற்று",
+  lightMode: "ஒளிரும் தோற்றத்திற்கு மாற்று",
+  slabRangeLabel: "யூனிட் வரம்பு",
   appTagline: "Energy Data Studio",
   navLabel: "முக்கிய பிரிவுகள்",
   navCalculator: "மின்சார கணிப்பான்",
